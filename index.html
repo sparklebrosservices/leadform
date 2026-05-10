@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Job Entry</title>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 16px;
+      margin: 0;
+      background: #f7f7f7;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      font-size: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      background: white;
+    }
+
+    textarea {
+      min-height: 80px;
+    }
+
+    button {
+      width: 100%;
+      font-size: 18px;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: black;
+      color: white;
+    }
+
+    .status {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+      color: green;
+      height: 20px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <select id="referrer">
+    <option value="">Who got the job?</option>
+    <option value="Andrew">Andrew</option>
+    <option value="Ishaan">Ishaan</option>
+    <option value="Elliott">Elliott</option>
+  </select>
+
+  <input id="name" placeholder="Client Name">
+  <input id="address" placeholder="Address">
+
+  <input id="phone" placeholder="Phone Number">
+  <input id="email" placeholder="Email Address">
+
+  <input id="date" type="date">
+  <input id="time" type="time">
+
+  <input id="price" type="number" placeholder="Price of Job">
+
+  <textarea id="notes" placeholder="Notes (access info, details, etc.)"></textarea>
+
+  <button onclick="saveJob()">Save Job</button>
+
+  <div class="status" id="status"></div>
+
+</div>
+
+<script>
+  const url = "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+  function saveJob() {
+    const status = document.getElementById("status");
+    status.innerText = "Saving...";
+
+    const data = {
+      referrer: document.getElementById("referrer").value,
+      name: document.getElementById("name").value,
+      address: document.getElementById("address").value,
+      phone: document.getElementById("phone").value,
+      email: document.getElementById("email").value,
+      date: document.getElementById("date").value,
+      time: document.getElementById("time").value,
+      price: document.getElementById("price").value,
+      notes: document.getElementById("notes").value
+    };
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = url;
+
+    for (let key in data) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = key;
+      input.value = data[key] || "";
+      form.appendChild(input);
+    }
+
+    document.body.appendChild(form);
+    form.submit();
+
+    status.innerText = "Saved ✔";
+  }
+</script>
+
+</body>
+</html>
